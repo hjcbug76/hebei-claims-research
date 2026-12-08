@@ -1,4 +1,5 @@
 import pandas as pd, glob, io, re
+import paths
 out=io.StringIO()
 files={
  'W1(11.2-8)':'*11.2--11.8*',
@@ -31,7 +32,7 @@ COLS={
 }
 targets={'国寿':'中国人寿财产保险股份有限公司','人保':'中国人民财产保险股份有限公司','太保':'中国太平洋财产保险股份有限公司','全省合计':None}
 for label,pat in files.items():
-    try: f=glob.glob(r"D:\河北财险行业分析工作台\数据\202610\\"+pat)[0]
+    try: f=paths.find_one(pat)
     except: out.write(f"{label}: 文件未找到 {pat}\n"); continue
     df=pd.read_excel(f, sheet_name='签单口径', header=None)
     out.write(f"\n===== {label}  统计区间 本期月 =====\n")

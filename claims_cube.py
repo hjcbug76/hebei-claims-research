@@ -2,7 +2,8 @@
 """完整接入 公司地市--商业险(51列) 与 --交强险(45列)：13 个地市分块 + 全部未用列"""
 import pandas as pd, io, json, math
 
-P = r'D:/河北财险行业分析工作台/数据/202610/IAHB_01-2026年10月份车险平台运行情况-20261105145134868.xlsx'
+import paths
+P = paths.platform_xlsx()
 W = 1e4
 MAP = json.load(io.open('fcx_codemap.json', encoding='utf-8'))
 

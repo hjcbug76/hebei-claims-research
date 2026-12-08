@@ -8,7 +8,9 @@
 叠加 claims_cube(公司×地市×险种): 未决占比/时效/续保率/新单占比/出险率
 """
 import pandas as pd, json, io, math, glob
-B = "D:/河北财险行业分析工作台/数据/202610/分车型/解包/"
+import os
+import paths
+B = paths.CARTYPE_DIR + os.sep
 MAP = json.load(open("fcx_codemap.json", encoding="utf-8"))
 ME = "国寿财险"; W = 1e4
 NUM = ['本年度累计保单数','上年同期','本年度累计保费','上年同期.1','累计基础保费','上年同期.2',

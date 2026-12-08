@@ -3,7 +3,9 @@
 承保端(件数/折扣率/件均保费) 可比；理赔端(结案强度/案均/LR) 同业口径可比性弱，标注。
 """
 import pandas as pd, json, io
-B="D:/河北财险行业分析工作台/数据/202610/分车型/解包/"
+import os
+import paths
+B=paths.CARTYPE_DIR + os.sep
 MAP=json.load(open("fcx_codemap.json",encoding="utf-8"))
 W=1e4
 NUM=['本年度累计保单数','上年同期','本年度累计保费','上年同期.1','累计基础保费','上年同期.2',

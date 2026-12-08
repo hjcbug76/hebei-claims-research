@@ -1,0 +1,10 @@
+# 千问研究轨留存包 · 运行依赖
+# 原环境：Python 3.12.12 / pandas 3.1.2 / numpy 2.5.5（2026-12-08 实测）
+# 跨机建议：pandas 2.2.x 亦可（本包脚本只读 JSON/txt 做复算，不依赖 pandas 3 的特性）
+
+pandas>=2.0
+
+# 说明：
+#   14 个脚本中 8 个用 pandas 读源表 xlsx（换期重算时用），
+#   其余 6 个只用标准库 json/io/re/glob/hashlib，零第三方依赖。
+#   numpy 由 pandas 自动带入，无需单独声明。

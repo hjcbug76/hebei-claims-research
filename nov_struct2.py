@@ -1,6 +1,7 @@
 import pandas as pd, glob, io
 out=io.StringIO()
-f=glob.glob(r"D:\河北财险行业分析工作台\数据\202610\*11.23--11.29*.xlsx")[0]
+import paths
+f=paths.nov_xlsx()
 df=pd.read_excel(f, sheet_name='签单口径', header=None)
 def num(v):
     try:

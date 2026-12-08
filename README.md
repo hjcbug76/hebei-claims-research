@@ -9,10 +9,13 @@
 |---|---|
 | Python | 3.12.12 |
 | 关键库 | pandas 3.1.2、numpy 2.5.5 |
-| 工作目录 | 本目录（脚本均用相对路径读本目录的底稿） |
-| 依赖源表 | 原始 xlsx 在 `D:\河北财险行业分析工作台\数据\202610\`，本包不含源表（体积原因） |
+| 工作目录 | 本目录（读底稿用相对路径；读源表由 `paths.py` 统一解析） |
+| 依赖源表 | 原始 xlsx 不在包内（体积原因）；路径由 `paths.py` 解析：环境变量 `QWEN_DATA_DIR` → 相对 `../../数据/202610` → 原 D 盘默认 |
+| 安装依赖 | 本目录 `requirements.txt`：`pip install -r requirements.txt`（只需 pandas） |
 
 > 注意：WB 生产链是 Python 3.13 + 零 pandas，**不要**用 WB 环境跑这些脚本。本包用千问 3.12 环境。
+> **换电脑注意**：8 个换期脚本的路径已集中到 `paths.py`（2026-12-08 改造），不再写死 D 盘。换机只需设一个环境变量 `QWEN_DATA_DIR` 指向本期数据目录；彻底离线复算可只跑 5 个纯底稿脚本。**跨机完整步骤见项目根 `跨机安装运行手册_P1_P2_20261208.md`。**
+> **零漂移实测**：改造前后用同一 pandas 环境重跑，7 件底稿 MD5 逐位一致（claims_cube / drill_data / drill_out / decomp_out / nov_trend / nov_struct2 / cube_chk）。
 
 ## 二、文件清单与职责
 
@@ -33,6 +36,7 @@
 | `city_drill.py` | 地市下钻 |
 | `peer_newrenew.py` | 同业新车/续保对比 |
 | `make_handover.py` | 交接材料生成，读 `dash.json` |
+| `paths.py` | **统一数据路径配置**（本次新增）：换机只设 `QWEN_DATA_DIR` 一处；`python paths.py` 可自检选中了哪些源表 |
 
 ### 证据底稿（17 个）
 - **互审引用过的核心件**：`drill_data.json`、`claims_cube.json`、`biz_full.json`、`bench_co.txt`、`decomp_out.txt`、`oct_coef.txt`
@@ -43,13 +47,30 @@
 
 ## 三、最小复算命令
 
+**A. 纯底稿离线复算（不需源表，换机零配置，推荐先试）**：
 ```bash
-cd "D:\河北财险行业分析工作台\docs\千问研究轨留存"
-python drill_build.py     # 下钻归因（读本目录底稿）
-python render_v2.py       # 报告渲染
+cd <本目录>
+python claims_bench.py    # 公司级基准 → claims_bench.txt
+python claims_deep.py     # 理赔深度 → claims_deep.txt
+python drill_html.py      # 下钻 HTML → outputs/
+python render_v2.py       # 报告渲染 → outputs/
+python make_handover.py   # 交接 JSON + MD5
 ```
+> `claims_audit.py` 例外：它读 `outputs/202610_河北财险车险理赔深度分析报告.html`，该 HTML 不在包内，需先跑渲染脚本生成同名文件后才能跑。
 
-源表更新后重跑 `claims_cube.py` 会重建 `claims_cube.json`（需平台表 xlsx 在约定路径）。
+**B. 换期重算（需源表 xlsx）**：
+```bash
+python paths.py           # 先自检：确认选中了正确的源表
+python claims_cube.py     # 平台月报 → claims_cube.json
+python drill_build.py     # 分车型解包 → drill_data.json
+python decomp.py / nowcast.py / nov_extract.py / nov_struct2.py / city_drill.py / peer_newrenew.py
+```
+以上 8 个脚本的源表路径已统一由 `paths.py` 解析，**不再写死 D 盘**。换机只需：
+```bash
+set QWEN_DATA_DIR=D:\你的数据目录\202610     # Windows CMD
+python paths.py                            # 自检源表
+```
+或把数据放到本包相对位置 `../../数据/202610/`，无需任何设置。
 
 ## 四、明确不迁移的边界
 

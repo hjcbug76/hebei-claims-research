@@ -84,8 +84,9 @@ decomp(mSy, ME, RB, "商业")
 
 # 表C 时间维: 折扣漂移(可观测) vs 出险率漂移(不可观测)
 o.write("\n===== 表C 10月→11月：折扣变化(可观测) vs 出险率变化(不可观测) =====\n")
-oct_f = glob.glob(r"D:\河北财险行业分析工作台\数据\202610\*10月*车险承保情况统计*.xlsx")[0]
-nov_f = glob.glob(r"D:\河北财险行业分析工作台\数据\202610\*11.23--11.29*.xlsx")[0]
+import paths
+oct_f = paths.oct_xlsx()
+nov_f = paths.nov_xlsx()
 MEC = "中国人寿财产保险股份有限公司"
 odf = pd.read_excel(oct_f, sheet_name="签单口径", header=None)
 ndf = pd.read_excel(nov_f, sheet_name="签单口径", header=None)

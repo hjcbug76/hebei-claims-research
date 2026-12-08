@@ -11,8 +11,9 @@
 """
 import pandas as pd, glob, json, io
 
-GLOB_NOV = r"D:\河北财险行业分析工作台\数据\202610\*11.23--11.29*.xlsx"
-GLOB_OCT = r"D:\河北财险行业分析工作台\数据\202610\*10月*车险承保情况统计*.xlsx"
+import paths
+NOV_F = paths.nov_xlsx()
+OCT_F = paths.oct_xlsx()
 ME = "中国人寿财产保险股份有限公司"
 
 def num(v):
@@ -38,7 +39,7 @@ def city_row(kind, city):
     return None
 
 # ---------- 2) 系数：10月年累计(定价基准) + 11月本期月(新单价) ----------
-oct_f = glob.glob(GLOB_OCT)[0]
+oct_f = OCT_F
 odf = pd.read_excel(oct_f, sheet_name="签单口径", header=None)
 o_me = find_row(odf, "zz全省", ME)
 OCT_YTD = {  # 年累计系数 = 已实现LR内嵌的定价水平
@@ -49,7 +50,7 @@ OCT_MON = {  # 10月单月系数(参考)
 }
 OCT_DISC = num(odf.iat[o_me, 92])  # 年折扣率
 
-nov_f = glob.glob(GLOB_NOV)[0]
+nov_f = NOV_F
 ndf = pd.read_excel(nov_f, sheet_name="签单口径", header=None)
 n_me = find_row(ndf, "zz全省", ME)
 NOV_MON = {  # 11月本期月系数 = 新单实际定价水平

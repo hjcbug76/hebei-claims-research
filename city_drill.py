@@ -39,7 +39,8 @@ def m_market(rs):  # 该地市全省加权
     return dict(per_prem=per_prem, lr=A/P, cr=cr, avg=avg)
 
 # 11月各地市 国寿 本期月 全车型系数
-nov_f = glob.glob(r"D:\河北财险行业分析工作台\数据\202610\*11.23--11.29*.xlsx")[0]
+import paths
+nov_f = paths.nov_xlsx()
 ndf = pd.read_excel(nov_f, sheet_name="签单口径", header=None)
 def nov_coef(block):
     for r in range(6,len(ndf)):
